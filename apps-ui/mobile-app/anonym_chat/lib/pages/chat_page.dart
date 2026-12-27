@@ -105,7 +105,7 @@ class _ChatPageState extends State<ChatPage> {
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Üzenet küldése sikertelen!')),
+        const SnackBar(content: Text('Failed to send message!')),
       );
     } finally {
       if (mounted) setState(() => _isSending = false);
@@ -135,7 +135,7 @@ class _ChatPageState extends State<ChatPage> {
                 ClipboardData(text: widget.chatCode.toString()),
               );
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Chat kód másolva: ${widget.chatCode}')),
+                SnackBar(content: Text('Room code copied: ${widget.chatCode}')),
               );
             },
             icon: Icon(Icons.content_copy),
@@ -164,7 +164,7 @@ class _ChatPageState extends State<ChatPage> {
                     decoration: InputDecoration(
                       filled: true,
                       fillColor: AppColors.background,
-                      hintText: 'Írj valamit...',
+                      hintText: 'Type a message...',
                       hintStyle: TextStyle(color: AppColors.primaryText),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(24),

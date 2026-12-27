@@ -36,7 +36,7 @@ class _JoinPageState extends State<JoinPage> {
     if (code.isEmpty || name.isEmpty || password.isEmpty) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Minden mezőt tölts ki!')));
+      ).showSnackBar(const SnackBar(content: Text('Please fill in all fields!')));
       return;
     }
 
@@ -65,12 +65,12 @@ class _JoinPageState extends State<JoinPage> {
       } else {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('Hibás kód vagy jelszó!')));
+        ).showSnackBar(const SnackBar(content: Text('Invalid code or password!')));
       }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Hiba történt, próbáld újra!')),
+        const SnackBar(content: Text('An error occurred, please try again!')),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -84,7 +84,7 @@ class _JoinPageState extends State<JoinPage> {
       appBar: AppBar(
         centerTitle: true,
         title: const Text(
-          'Csatlakozás',
+          'Join Room',
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.bold,
@@ -105,8 +105,8 @@ class _JoinPageState extends State<JoinPage> {
               controller: _userNameController,
               style: TextStyle(color: AppColors.secondaryText),
               decoration: InputDecoration(
-                labelText: 'Neved',
-                hintText: 'Név...',
+                labelText: 'Your Name',
+                hintText: 'Name...',
                 hintStyle: TextStyle(
                   color: AppColors.secondaryText.withOpacity(0.5),
                 ),
@@ -131,8 +131,8 @@ class _JoinPageState extends State<JoinPage> {
               controller: _chatCodeController,
               style: TextStyle(color: AppColors.secondaryText),
               decoration: InputDecoration(
-                labelText: 'Chat Kód',
-                hintText: 'Kód...',
+                labelText: 'Room Code',
+                hintText: 'Code...',
                 hintStyle: TextStyle(
                   color: AppColors.secondaryText.withOpacity(0.5),
                 ),
@@ -155,11 +155,11 @@ class _JoinPageState extends State<JoinPage> {
             SizedBox(height: 30),
             TextField(
               controller: _chatPasswordController,
-              obscureText: true, // Jelszó elrejtése
+              obscureText: true, // Hide password
               style: TextStyle(color: AppColors.secondaryText),
               decoration: InputDecoration(
-                labelText: 'Jelszó',
-                hintText: 'Jelszó...',
+                labelText: 'Password',
+                hintText: 'Password...',
                 hintStyle: TextStyle(
                   color: AppColors.secondaryText.withOpacity(0.5),
                 ),
@@ -198,7 +198,7 @@ class _JoinPageState extends State<JoinPage> {
                         Icon(Icons.group_add, size: 24),
                         SizedBox(width: 12),
                         Text(
-                          'Belépés',
+                          'Join',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,

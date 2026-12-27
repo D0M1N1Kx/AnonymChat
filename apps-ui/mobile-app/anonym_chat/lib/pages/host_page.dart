@@ -33,7 +33,7 @@ class _HostPageState extends State<HostPage> {
     if (chatName.isEmpty || password.isEmpty || userName.isEmpty) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Minden mezőt tölts ki')));
+      ).showSnackBar(const SnackBar(content: Text('Please fill in all fields')));
       return;
     }
 
@@ -60,10 +60,10 @@ class _HostPageState extends State<HostPage> {
         ),
       );
     } catch (e) {
-      print('HIBA: $e');
+      print('ERROR: $e');
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Hiba történt, próbáld újra!')),
+        const SnackBar(content: Text('An error occurred, please try again!')),
       );
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -77,7 +77,7 @@ class _HostPageState extends State<HostPage> {
       appBar: AppBar(
         centerTitle: true,
         title: const Text(
-          'Létrehozás',
+          'Create Room',
           style: TextStyle(
             fontSize: 26,
             fontWeight: FontWeight.bold,
@@ -98,8 +98,8 @@ class _HostPageState extends State<HostPage> {
               controller: _userNameController,
               style: TextStyle(color: AppColors.secondaryText),
               decoration: InputDecoration(
-                labelText: 'Neved',
-                hintText: 'Név...',
+                labelText: 'Your Name',
+                hintText: 'Name...',
                 hintStyle: TextStyle(
                   color: AppColors.secondaryText.withOpacity(0.5),
                 ),
@@ -124,8 +124,8 @@ class _HostPageState extends State<HostPage> {
               controller: _chatNameController,
               style: TextStyle(color: AppColors.secondaryText),
               decoration: InputDecoration(
-                labelText: 'Chat neve',
-                hintText: 'Név...',
+                labelText: 'Room Name',
+                hintText: 'Room name...',
                 hintStyle: TextStyle(
                   color: AppColors.secondaryText.withOpacity(0.5),
                 ),
@@ -148,11 +148,11 @@ class _HostPageState extends State<HostPage> {
             SizedBox(height: 30),
             TextField(
               controller: _chatPasswordController,
-              obscureText: true, // Jelszó elrejtése
+              obscureText: true, // Hide password
               style: TextStyle(color: AppColors.secondaryText),
               decoration: InputDecoration(
-                labelText: 'Jelszó',
-                hintText: 'Jelszó...',
+                labelText: 'Password',
+                hintText: 'Password...',
                 hintStyle: TextStyle(
                   color: AppColors.secondaryText.withOpacity(0.5),
                 ),
@@ -191,7 +191,7 @@ class _HostPageState extends State<HostPage> {
                         Icon(Icons.group_add, size: 24),
                         SizedBox(width: 12),
                         Text(
-                          'Létrehozás',
+                          'Create',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,

@@ -13,7 +13,7 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         title: const Text(
-          'Főoldal',
+          'Home',
           style: TextStyle(
             fontSize: 32,
             fontWeight: FontWeight.bold,
@@ -65,7 +65,7 @@ class HomePage extends StatelessWidget {
                   Icon(Icons.add_circle, size: 24),
                   SizedBox(width: 12),
                   Text(
-                    'Chat létrehozása',
+                    'Create Chat',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                 ],
@@ -93,7 +93,7 @@ class HomePage extends StatelessWidget {
                   Icon(Icons.group_add, size: 24),
                   SizedBox(width: 12),
                   Text(
-                    'Csatlakozás',
+                    'Join Chat',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
                   ),
                 ],

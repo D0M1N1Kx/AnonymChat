@@ -24,14 +24,12 @@ There are no sign-ups, emails, or user profiles. Anyone can:
 3. **Share the code & password** with others so they can join the room.
 4. **Chat anonymously** with automatic message updates (polling every 3 seconds).
 
-> **Note:** The current mobile UI uses Hungarian labels (`Főoldal`, `Létrehozás`, `Csatlakozás`) with an English welcome header (`Welcome — Secure Anonymous Chat`).
-
 ---
 
 ## UI Preview
 
 <div align="center">
-  <img src="apps-ui/mobile-app/anonym_chat/lib/design/full_app.png" alt="AnonymChat UI Design" width="85%" />
+  <img src="apps-ui/mobile-app/anonym_chat/lib/design/full_app_en.jpg" alt="AnonymChat UI Design" width="85%" />
 </div>
 
 The mobile app uses a dark slate theme (`AppColors` in [`app_colors.dart`](apps-ui/mobile-app/anonym_chat/lib/theme/app_colors.dart)):
